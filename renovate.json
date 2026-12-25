@@ -12,6 +12,13 @@
   "minimumReleaseAgeBehaviour": "timestamp-optional",
   "rebaseWhen": "behind-base-branch",
   "postUpdateOptions": ["gomodTidy"],
+  "lockFileMaintenance": {
+    "description": [
+      "config:best-practices enables this weekly, but only from 00:00 to 03:59 on Mondays. Renovate runs at 07:00 and 19:00, so the window has to include 07:00.",
+      "Kept in sync with the shared preset. It has no effect for now: Renovate has no lock file maintenance for Go modules, and nothing else here has a lock file."
+    ],
+    "schedule": ["* 0-9 * * 1"]
+  },
   "packageRules": [
     {
       "description": "Automerge non-major updates. Riskier managers opt out below.",
